@@ -1,0 +1,289 @@
+warning: variable does not need to be mutable
+   --> src/lsp.rs:386:9
+    |
+386 |     let mut known_names: Vec<&str> = all_component_names();
+    |         ----^^^^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `is_boolean`
+   --> src/lsp.rs:690:17
+    |
+690 |             let is_boolean = ann == "boolean";
+    |                 ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_is_boolean`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src/lsp.rs:895:17
+    |
+895 | ...   let mut members: Vec<CompletionItem> = iface.members.iter().map(|...
+    |           ----^^^^^^^
+    |           |
+    |           help: remove this `mut`
+
+warning: enum `Value` is never used
+ --> src/ir.rs:5:10
+  |
+5 | pub enum Value {
+  |          ^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: enum `Expr` is never used
+  --> src/ir.rs:11:10
+   |
+11 | pub enum Expr {
+   |          ^^^^
+
+warning: method `merge` is never used
+   --> src/ir.rs:102:12
+    |
+ 84 | impl StyleContext {
+    | ----------------- method in this implementation
+...
+102 |     pub fn merge(&self, other: &StyleContext) -> StyleContext {
+    |            ^^^^^
+
+warning: methods `get_id`, `children_mut`, and `children` are never used
+   --> src/ir.rs:286:12
+    |
+285 | impl SceneNode {
+    | -------------- methods in this implementation
+286 |     pub fn get_id(&self) -> Option<&str> {
+    |            ^^^^^^
+...
+301 |     pub fn children_mut(&mut self) -> Option<&mut Vec<SceneNode>> {
+    |            ^^^^^^^^^^^^
+...
+315 |     pub fn children(&self) -> Option<&Vec<SceneNode>> {
+    |            ^^^^^^^^
+
+warning: field `source_path` is never read
+  --> src/lsp.rs:54:5
+   |
+52 | struct UserImport {
+   |        ---------- field in this struct
+53 |     name: String,
+54 |     source_path: String,
+   |     ^^^^^^^^^^^
+   |
+   = note: `UserImport` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `category` is never read
+  --> src/registry.rs:11:9
+   |
+ 9 | pub struct Builtin {
+   |            ------- field in this struct
+10 |     pub name: &'static str,
+11 |     pub category: &'static str,
+   |         ^^^^^^^^
+
+warning: function `extract_style_context` is never used
+  --> src/registry.rs:31:4
+   |
+31 | fn extract_style_context(args: &Value) -> StyleContext {
+   |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `root` is never read
+ --> src/layout.rs:7:9
+  |
+6 | pub struct LayoutResult {
+  |            ------------ field in this struct
+7 |     pub root: SceneNode,
+  |         ^^^^
+  |
+  = note: `LayoutResult` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: methods `resolve_ref`, `resolve_value`, `resolve_point`, `resolve_pos_arg`, and `resolve_pos_from_args` are never used
+  --> src/layout.rs:12:12
+   |
+11 | impl LayoutResult {
+   | ----------------- methods in this implementation
+12 |     pub fn resolve_ref(&self, path: &str) -> Option<(f32, f32)> {
+   |            ^^^^^^^^^^^
+...
+22 |     pub fn resolve_value(&self, v: &serde_json::Value) -> f32 {
+   |            ^^^^^^^^^^^^^
+...
+59 |     pub fn resolve_point(&self, v: &serde_json::Value) -> Option<(f32, f...
+   |            ^^^^^^^^^^^^^
+...
+83 |     pub fn resolve_pos_arg(&self, v: &serde_json::Value) -> Option<(f32,...
+   |            ^^^^^^^^^^^^^^^
+...
+87 |     pub fn resolve_pos_from_args(&self, args: &serde_json::Value, key: &...
+   |            ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `intrinsic_bounds` is never used
+  --> src/layout.rs:93:4
+   |
+93 | fn intrinsic_bounds(node: &SceneNode) -> (f32, f32) {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `layout_pass1_imm` is never used
+   --> src/layout.rs:346:4
+    |
+346 | fn layout_pass1_imm(node: &SceneNode) -> Bounds {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `layout_pass2` is never used
+   --> src/layout.rs:623:4
+    |
+623 | fn layout_pass2(node: &mut SceneNode, result: &LayoutResult) {
+    |    ^^^^^^^^^^^^
+
+warning: variants `Bool` and `Anchor` are never constructed
+  --> src/spec.rs:5:5
+   |
+ 2 | pub enum PropType {
+   |          -------- variants in this enum
+...
+ 5 |     Bool,
+   |     ^^^^
+...
+11 |     Anchor,
+   |     ^^^^^^
+   |
+   = note: `PropType` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `has_children` is never read
+  --> src/spec.rs:40:9
+   |
+35 | pub struct ComponentSpec {
+   |            ------------- field in this struct
+...
+40 |     pub has_children: bool,
+   |         ^^^^^^^^^^^^
+
+warning: function `all_prop_names_for` is never used
+   --> src/spec.rs:333:8
+    |
+333 | pub fn all_prop_names_for(comp: &str) -> Vec<&'static str> {
+    |        ^^^^^^^^^^^^^^^^^^
+
+warning: function `prop_doc` is never used
+   --> src/spec.rs:337:8
+    |
+337 | pub fn prop_doc(comp: &str, prop: &str) -> Option<&'static str> {
+    |        ^^^^^^^^
+
+warning: function `spec_doc` is never used
+   --> src/spec.rs:341:8
+    |
+341 | pub fn spec_doc(comp: &str) -> Option<&'static str> {
+    |        ^^^^^^^^
+
+warning: `tvg` (bin "tvg") generated 20 warnings (run `cargo fix --bin "tvg" -p tvg` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running `target/debug/tvg examples/demo.tvg`
+[DEBUG] Row loop 2 child cx=0, cy=0
+[DEBUG] Row loop 2 child cx=72, cy=0
+[DEBUG] Row loop 2 child cx=144, cy=0
+[DEBUG] Row loop 2 child cx=26.099998, cy=36
+[DEBUG] Row loop 2 child cx=0, cy=59.4
+[DEBUG] Row loop 2 child cx=0, cy=59.4
+[DEBUG] Row loop 2 child cx=72, cy=59.4
+[DEBUG] Row loop 2 child cx=144, cy=59.4
+[DEBUG] Row loop 2 child cx=22.799995, cy=103.4
+[DEBUG] Row loop 2 child cx=6, cy=18
+[DEBUG] Row loop 2 child cx=0, cy=40.8
+[DEBUG] Row loop 2 child cx=6, cy=18
+[DEBUG] Row loop 2 child cx=0, cy=40.8
+[DEBUG] Row loop 2 child cx=0, cy=0
+[DEBUG] Row loop 2 child cx=100, cy=13
+[DEBUG] Row loop 2 child cx=116, cy=0
+[DEBUG] Row loop 2 child cx=216, cy=13
+[DEBUG] Row loop 2 child cx=232, cy=0
+[DEBUG] Row loop 2 child cx=332, cy=13
+[DEBUG] Row loop 2 child cx=0, cy=36
+[DEBUG] Row loop 2 child cx=0, cy=36
+[DEBUG] Row loop 2 child cx=100, cy=49
+[DEBUG] Row loop 2 child cx=116, cy=36
+[DEBUG] Row loop 2 child cx=216, cy=49
+[DEBUG] Row loop 2 child cx=232, cy=36
+[DEBUG] Row loop 2 child cx=332, cy=49
+[DEBUG] Row loop 2 child cx=169, cy=86
+[DEBUG] Row loop 2 child cx=169, cy=96
+[DEBUG] Row loop 2 child cx=169, cy=106
+[DEBUG] Row loop 2 child cx=0, cy=1.6999998
+[DEBUG] Row loop 2 child cx=32, cy=0
+[DEBUG] Row loop 2 child cx=0, cy=7.7
+[DEBUG] Row loop 2 child cx=8, cy=0
+[DEBUG] Row loop 2 child cx=0, cy=7.7
+[DEBUG] Row loop 2 child cx=8, cy=0
+[DEBUG] Row loop 2 child cx=0, cy=1.6999998
+[DEBUG] Row loop 2 child cx=32, cy=0
+[DEBUG] Row loop 2 child cx=0, cy=0
+[DEBUG] Row loop 2 child cx=51, cy=4.8
+[DEBUG] Row loop 2 child cx=0, cy=36.8
+[DEBUG] Row loop 2 child cx=0, cy=38.5
+[DEBUG] Row loop 2 child cx=32, cy=36.8
+[DEBUG] Row loop 2 child cx=111.600006, cy=36.8
+[DEBUG] Row loop 2 child cx=111.600006, cy=44.5
+[DEBUG] Row loop 2 child cx=119.600006, cy=36.8
+[DEBUG] Row loop 2 child cx=199.20001, cy=36.8
+[DEBUG] Row loop 2 child cx=199.20001, cy=44.5
+[DEBUG] Row loop 2 child cx=207.20001, cy=36.8
+[DEBUG] Row loop 2 child cx=280.2, cy=36.8
+[DEBUG] Row loop 2 child cx=280.2, cy=38.5
+[DEBUG] Row loop 2 child cx=312.2, cy=36.8
+[DEBUG] Row loop 2 child cx=391.80002, cy=32
+[DEBUG] Row loop 2 child cx=391.80002, cy=32
+[DEBUG] Row loop 2 child cx=442.80002, cy=36.8
+[DEBUG] Row loop 2 child cx=0, cy=0
+[DEBUG] Row loop 2 child cx=72, cy=0
+[DEBUG] Row loop 2 child cx=144, cy=0
+[DEBUG] Row loop 2 child cx=971.89996, cy=146
+[DEBUG] Row loop 2 child cx=945.8, cy=169.4
+[DEBUG] Row loop 2 child cx=945.8, cy=169.4
+[DEBUG] Row loop 2 child cx=1017.8, cy=169.4
+[DEBUG] Row loop 2 child cx=1089.8, cy=169.4
+[DEBUG] Row loop 2 child cx=968.6, cy=213.4
+[DEBUG] Row loop 2 child cx=1076, cy=282.4
+[DEBUG] Row loop 2 child cx=1070, cy=305.19998
+[DEBUG] Row loop 2 child cx=1076, cy=282.4
+[DEBUG] Row loop 2 child cx=1070, cy=305.19998
+[DEBUG] Row loop 2 child cx=0, cy=0
+[DEBUG] Row loop 2 child cx=100, cy=13
+[DEBUG] Row loop 2 child cx=116, cy=0
+[DEBUG] Row loop 2 child cx=216, cy=13
+[DEBUG] Row loop 2 child cx=232, cy=0
+[DEBUG] Row loop 2 child cx=332, cy=13
+[DEBUG] Row loop 2 child cx=940, cy=648.4
+[DEBUG] Row loop 2 child cx=940, cy=648.4
+[DEBUG] Row loop 2 child cx=1040, cy=661.4
+[DEBUG] Row loop 2 child cx=1056, cy=648.4
+[DEBUG] Row loop 2 child cx=1156, cy=661.4
+[DEBUG] Row loop 2 child cx=1172, cy=648.4
+[DEBUG] Row loop 2 child cx=1272, cy=661.4
+[DEBUG] Row loop 2 child cx=1109, cy=698.4
+[DEBUG] Row loop 2 child cx=1109, cy=708.4
+[DEBUG] Row loop 2 child cx=1109, cy=718.4
+[DEBUG] Row loop 2 child cx=0, cy=1.6999998
+[DEBUG] Row loop 2 child cx=32, cy=0
+[DEBUG] Row loop 2 child cx=0, cy=7.7
+[DEBUG] Row loop 2 child cx=8, cy=0
+[DEBUG] Row loop 2 child cx=0, cy=7.7
+[DEBUG] Row loop 2 child cx=8, cy=0
+[DEBUG] Row loop 2 child cx=0, cy=1.6999998
+[DEBUG] Row loop 2 child cx=32, cy=0
+[DEBUG] Row loop 2 child cx=0, cy=0
+[DEBUG] Row loop 2 child cx=51, cy=4.8
+[DEBUG] Row loop 2 child cx=40, cy=838.60004
+[DEBUG] Row loop 2 child cx=40, cy=840.30005
+[DEBUG] Row loop 2 child cx=72, cy=838.60004
+[DEBUG] Row loop 2 child cx=151.6, cy=838.60004
+[DEBUG] Row loop 2 child cx=151.6, cy=846.30005
+[DEBUG] Row loop 2 child cx=159.6, cy=838.60004
+[DEBUG] Row loop 2 child cx=239.20001, cy=838.60004
+[DEBUG] Row loop 2 child cx=239.20001, cy=846.30005
+[DEBUG] Row loop 2 child cx=247.20001, cy=838.60004
+[DEBUG] Row loop 2 child cx=320.2, cy=838.60004
+[DEBUG] Row loop 2 child cx=320.2, cy=840.30005
+[DEBUG] Row loop 2 child cx=352.2, cy=838.60004
+[DEBUG] Row loop 2 child cx=431.80002, cy=833.80005
+[DEBUG] Row loop 2 child cx=431.80002, cy=833.80005
+[DEBUG] Row loop 2 child cx=482.80002, cy=838.60004

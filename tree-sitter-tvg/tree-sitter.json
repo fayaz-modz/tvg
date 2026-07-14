@@ -1,0 +1,13 @@
+{
+  "grammars": [
+    {
+      "name": "tvg",
+      "camelcase": "Tvg",
+      "scope": "source.tvg",
+      "file-types": ["tvg"]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0"
+  }
+}

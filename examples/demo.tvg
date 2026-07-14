@@ -1,0 +1,195 @@
+/// Comprehensive tvg demo — all features using relative positioning
+#canvas(background: "#FFFFFF", width: 1400)
+
+// ── Title ──
+#set text(fontFamily: "Georgia", fill: "#1a1a1a")
+#text(x: 700, y: 48, textAnchor: "middle", fontSize: 28, fontWeight: "bold")[tvg Feature Demo]
+#text(x: 700, y: 76, textAnchor: "middle", fontSize: 13, fontStyle: "italic", fill: "#666")[canvas · rect · text · path · arrows · refs · layout · components · directives]
+
+// ── Section 1: Shapes & Colors (anchor for row 1) ──
+#section(y: 110, x: 40, width: 420, label: "Shapes & Colors", stroke: "#1C4E80", fill: "none", radius: 6) <shp> {
+  #set rect(fill: "#E3F2FD", stroke: "#1976D2", strokeWidth: 1.4)
+  #set text(fontSize: 11, fill: "#333")
+
+  #rect(x: 20, y: 40, width: 80, height: 50, rx: 4)
+  #text(x: 60, y: 112, textAnchor: "middle")[rounded rect $ x^2 cos (20) = "maiow" $]
+
+  #rect(x: 120, y: 40, width: 80, height: 50, fill: "#FCE4EC", stroke: "#C2185B", strokeWidth: 2.5, rx: 0)
+  #text(x: 160, y: 112, textAnchor: "middle")[square rect]
+
+  #rect(x: 220, y: 40, width: 80, height: 50, fill: "#E8F5E9", stroke: "#388E3C", strokeWidth: 1.4, dashed: "5,3")
+  #text(x: 260, y: 112, textAnchor: "middle")[dashed rect]
+
+  #rect(x: 320, y: 40, width: 80, height: 50, fill: "#FFF3E0", stroke: "#F57C00", strokeWidth: 1.4, rx: 25)
+  #text(x: 360, y: 112, textAnchor: "middle")[pill rect]
+}
+
+// ── Section 2: Typography (rightOf Shapes) ──
+#section(rightOf: "shp", width: 420, label: "Typography", stroke: "#1C4E80", fill: "none", radius: 6) <typo> {
+  #text(x: 20, y: 40, fontSize: 9, fill: "#999")[fontSize: 9]
+  #text(x: 20, y: 58, fontSize: 14, fontWeight: "bold")[Bold Heading]
+  #text(x: 20, y: 76, fontSize: 12, fontStyle: "italic", fill: "#555")[Italic subtitle]
+  #text(x: 20, y: 94, fontSize: 11, fontFamily: "Consolas", fill: "#D63384")[monospace · colored · Consolas]
+  #text(x: 20, y: 112, fontSize: 11, letterSpacing: 6, fill: "#666")[LETTER SPACING]
+  #text(x: 340, y: 94, fontSize: 11, fill: "#0284C7", textAnchor: "end", rotate: -90)[rotated label]
+}
+
+// ── Section 3: Layout (rightOf Typography) ──
+#section(rightOf: "typo", width: 420, label: "Layout (row / col)", stroke: "#1C4E80", fill: "none", radius: 6) <lyo> {
+  #col(align: "center", gap: 8, y: 36) {
+    #set text(fontSize: 11, fill: "#333")
+    #text[col · gap: 8 · center]
+    #row(gap: 12, align: "center") {
+      #rect(width: 60, height: 36, fill: "#BBdefb", stroke: "#1976D2", strokeWidth: 1, rx: 3)
+      #rect(width: 60, height: 36, fill: "#BBdefb", stroke: "#1976D2", strokeWidth: 1, rx: 3)
+      #rect(width: 60, height: 36, fill: "#BBdefb", stroke: "#1976D2", strokeWidth: 1, rx: 3)
+    }
+    #text[row · gap: 12 · center]
+  }
+}
+
+// ── Section 4: Arrows & Lines (below Shapes, new row) ──
+#section(below: "shp", width: 660, label: "Arrows & Routing", stroke: "#1C4E80", fill: "none", radius: 6) <arrows> {
+  #set text(fontSize: 11, fill: "#333")
+
+  // source and target boxes with refs
+  #rect(x: 20, y: 36, width: 100, height: 44, fill: "#E3F2FD", stroke: "#1976D2", strokeWidth: 1.4, rx: 4) <srcA>
+  #text(x: 70, y: 58, textAnchor: "middle")[Source A]
+
+  #rect(x: 180, y: 36, width: 100, height: 44, fill: "#FCE4EC", stroke: "#C2185B", strokeWidth: 1.4, rx: 4) <dstA>
+  #text(x: 230, y: 58, textAnchor: "middle")[Target A]
+
+  #arrow(@srcA.east, @dstA.west, route: "direct", stroke: "#C2185B", strokeWidth: 1.4, label: "direct")
+
+  // ortho arrow
+  #rect(x: 20, y: 116, width: 100, height: 44, fill: "#E3F2FD", stroke: "#1976D2", strokeWidth: 1.4, rx: 4) <srcB>
+  #text(x: 70, y: 138, textAnchor: "middle")[Source B]
+
+  #rect(x: 180, y: 116, width: 100, height: 44, fill: "#FCE4EC", stroke: "#C2185B", strokeWidth: 1.4, rx: 4) <dstB>
+  #text(x: 230, y: 138, textAnchor: "middle")[Target B]
+
+  #arrow(@srcB.east, @dstB.west, route: "ortho", stroke: "#1976D2", strokeWidth: 1.4, label: "ortho")
+
+  // dashed arrow
+  #rect(x: 20, y: 196, width: 100, height: 44, fill: "#E3F2FD", stroke: "#1976D2", strokeWidth: 1.4, rx: 4) <srcC>
+  #text(x: 70, y: 218, textAnchor: "middle")[Source C]
+
+  #rect(x: 180, y: 196, width: 100, height: 44, fill: "#FCE4EC", stroke: "#C2185B", strokeWidth: 1.4, rx: 4) <dstC>
+  #text(x: 230, y: 218, textAnchor: "middle")[Target C]
+
+  #arrow(@srcC.east, @dstC.west,  route: "ortho", stroke: "#388E3C", strokeWidth: 1.4, dashed: "6,4", label: "dashed")
+
+  // plain line
+  #line(from: [20, 290], to: [260, 290], stroke: "#9E9E9E", strokeWidth: 1.4)
+  #line(from: [20, 310], to: [260, 310], stroke: "#9E9E9E", strokeWidth: 1.4, dashed: "4,3")
+  #set text(fontSize: 10, fill: "#888")
+  #text(x: 280, y: 294)[line (solid)]
+  #text(x: 280, y: 314)[line (dashed)]
+}
+
+// ── Section 5: Path (rightOf Arrows) ──
+#section(rightOf: "arrows", width: 310, label: "Path", stroke: "#1C4E80", fill: "none", radius: 6) <path> {
+  #boundingBox {
+    #path(d: "M 20 40 Q 80 10 140 40 T 260 40", stroke: "#7B1FA2", strokeWidth: 2.5, fill: "none")
+    #path(d: "M 20 80 L 80 120 L 140 80 L 200 120 L 260 80", stroke: "#388E3C", strokeWidth: 2, fill: "none")
+    #path(d: "M 20 160 C 60 120 120 200 260 160", stroke: "#E65100", strokeWidth: 2, fill: "none", dashed: "5,3")
+  }
+}
+
+// ── Section 6: Components (rightOf Path) ──
+import { artifact, badge } from "./std.tvg"
+#section(rightOf: "path", width: 280, label: "Components", stroke: "#1C4E80", fill: "none", radius: 6) <comps> {
+  #badge(x: 20, y: 30, label: "v2.0")
+  #badge(x: 74, y: 30, label: "beta")
+  #artifact(title: "tvg Renderer", subtitle: "Rust · tree-sitter · SVG", x: 20, y: 60)
+  #artifact(title: "Layout Engine", subtitle: "two-pass · lazy eval", x: 20, y: 140, fill: "#F3E5F5", stroke: "#7B1FA2")
+}
+
+// ── Section 7: Directives (below Arrows, new row) ──
+#section(below: "arrows", width: 420, label: "Directives (#set)", stroke: "#1C4E80", fill: "none", radius: 6) <dirc> {
+  #set rect(fill: "#E8F5E9", stroke: "#2E7D32", strokeWidth: 1.4, rx: 4)
+  #set text(fontSize: 11)
+
+  #rect(x: 20, y: 36, width: 80, height: 36)<bk>
+  #text(x: 120, y: 58)[inherits #set rect]
+
+  #set rect(fill: "#FFF9C4", stroke: "#F57F17", strokeWidth: 2)
+  #rect(x: 20, y: 84, width: 80, height: 36)
+  #text(x: 120, y: 106)[from #set override]
+
+  #rect(x: 20, y: 132, width: 80, height: 36)
+  #text(x: 120, y: 154)[back to #set defaults]
+}
+
+#arrow(@bk.northEast, @refBox.west - 6, route: "ortho")
+
+// ── Section 8: @ref expressions (rightOf Directives) ──
+#section(rightOf: "dirc", width: 420, label: "Ref Expressions", stroke: "#1C4E80", fill: "none", radius: 6) <refs> {
+  #rect(x: 20, y: 36, width: 120, height: 50, fill: "#F3E5F5", stroke: "#7B1FA2", strokeWidth: 1.4, rx: 4) <refBox>
+  #text(x: 80, y: 61, textAnchor: "middle", fontSize: 11)[refBox]
+
+  // Arrow using @ref for positioning
+  #arrow(@refBox.east, @refBox.east + 100, route: "direct", stroke: "#7B1FA2", strokeWidth: 1.4)
+  #arrow(@refBox.south, @refBox.south + [60, 0], route: "ortho", stroke: "#7B1FA2", strokeWidth: 1.4)
+
+  // Text using @ref coordinates
+  #text(x: @refBox.west, y: @refBox.south + 30, fontSize: 11, fill: "#555")[@refBox.west = ? (resolved post-layout)]
+  #text(x: @refBox.east + 120, y: @refBox.north, fontSize: 11, fill: "#555")[east + 100]
+}
+
+// ── Section 9: Multi-step pipeline (rightOf Refs) ──
+#section(rightOf: "refs", width: 420, label: "Pipeline (refs + arrows + layout)", stroke: "#1C4E80", fill: "none", radius: 6) <pipe> {
+  #col(align: "center", gap: 10, y: 36) {
+    #set text(fontSize: 11, fill: "#333")
+    #row(gap: 10, align: "center") {
+      #rect(width: 90, height: 40, fill: "#E3F2FD", stroke: "#1976D2", strokeWidth: 1.4, rx: 4) <p1>
+      #set text(fontSize: 10)
+      #text[A]
+      #rect(width: 90, height: 40, fill: "#E3F2FD", stroke: "#1976D2", strokeWidth: 1.4, rx: 4) <p2>
+      #text[B]
+      #rect(width: 90, height: 40, fill: "#E3F2FD", stroke: "#1976D2", strokeWidth: 1.4, rx: 4) <p3>
+      #text[C]
+    }
+    #arrow(@p1.south, [@p1.south, @p1.south + [0, 14]], route: "ortho", stroke: "#1976D2", strokeWidth: 1)
+    #arrow(@p2.south, [@p2.south, @p2.south + [0, 14]], route: "ortho", stroke: "#1976D2", strokeWidth: 1)
+    #arrow(@p3.south, [@p3.south, @p3.south + [0, 14]], route: "ortho", stroke: "#1976D2", strokeWidth: 1)
+  }
+}
+
+// ── Full-width legend (below Directives, new row) ──
+#section(below: "dirc", width: 1320, label: "Legend", stroke: "#1C4E80", fill: "none", radius: 6) <lend> {
+  #row(gap: 40, align: "center", y: 32) {
+    #row(gap: 8, align: "center") {
+      #rect(width: 24, height: 12, fill: "#E3F2FD", stroke: "#1976D2", strokeWidth: 1)
+      #set text(fontSize: 11, fill: "#555")
+      #text[shapes]
+    }
+    #row(gap: 8, align: "center") {
+      #arrow([0, 0], [30, 0], stroke: "#1976D2", strokeWidth: 1.4)
+      #set text(fontSize: 11, fill: "#555")
+      #text[arrows]
+    }
+    #row(gap: 8, align: "center") {
+      #line(from: [0, 0], to: [24, 0], stroke: "#9E9E9E", strokeWidth: 1.4)
+      #set text(fontSize: 11, fill: "#555")
+      #text[lines]
+    }
+    #row(gap: 8, align: "center") {
+      #rect(width: 24, height: 12, fill: "#F3E5F5", stroke: "#7B1FA2", strokeWidth: 1, dashed: "3,2")
+      #set text(fontSize: 11, fill: "#555")
+      #text[dashed]
+    }
+    #row(gap: 8, align: "center") {
+      #badge(x: 0, y: -6, label: "cmp")
+      #set text(fontSize: 11, fill: "#555")
+      #text[components]
+    }
+  }
+}
+
+// ── Cross-section arrows showing ref-aware positioning ──
+#arrow(@p2.south, @refBox.north + [0, 320], route: "ortho", stroke: "#7B1FA2", strokeWidth: 1, dashed: "4,3", label: "cross-section ref")
+
+// ── Footer: positioned relative to Legend ──
+#text(x: 700, y: @lend.south + 20, textAnchor: "middle", fontSize: 10, fill: "#444")[Generated with tvg · Rust compiler · tree-sitter grammar · two-pass layout engine]
+

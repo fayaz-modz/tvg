@@ -1,0 +1,1 @@
+export default svg UIMockup() { #section(transform: "translate(100, 50)") [ #rect(x: 0)[] ] }
